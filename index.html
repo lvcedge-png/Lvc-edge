@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LVC Edge — Trade Gold. Trade Right.</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+:root {
+  --black: #080808;
+  --dark:  #0F0F0F;
+  --card:  #131313;
+  --card2: #1A1A1A;
+  --border:#222;
+  --gold:  #C9A84C;
+  --gold2: #E2C46A;
+  --cream: #E8DFC8;
+  --muted: #555;
+  --green: #4CAF7D;
+  --red:   #E05C5C;
+}
+body {
+  background: var(--black);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 40px;
+  transition: all 0.3s;
+}
+nav.scrolled {
+  background: rgba(8,8,8,0.97);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 40px;
+  backdrop-filter: blur(12px);
+}
+.nav-logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 20px; color: var(--gold);
+  text-decoration: none; letter-spacing: 1px;
+}
+.nav-links { display: flex; align-items: center; gap: 32px; }
+.nav-links a {
+  font-size: 12px; font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase;
+  color: var(--muted); text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-cta {
+  background: var(--gold); color: var(--black);
+  padding: 10px 22px;
+  font-size: 11px; font-weight: 800;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  text-decoration: none; border-radius: 2px;
+  transition: background 0.2s, transform 0.2s;
+}
+.nav-cta:hover { background: var(--gold2); transform: translateY(-1px); }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 120px 24px 80px;
+  position: relative; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 40%, rgba(201,168,76,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,168,76,0.03) 0%, transparent 60%);
+}
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(201,168,76,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 75%);
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 1px solid rgba(201,168,76,0.3);
+  background: rgba(201,168,76,0.06);
+  padding: 6px 16px; border-radius: 20px;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 28px;
+  position: relative;
+  opacity: 0; animation: fadeUp 0.8s ease 0.2s forwards;
+}
+.hero-tag::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--gold); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.2} }
+h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(52px, 9vw, 100px);
+  line-height: 0.95; color: var(--cream);
+  margin-bottom: 12px; position: relative;
+  opacity: 0; animation: fadeUp 0.8s ease 0.3s forwards;
+}
+h1 em { color: var(--gold); font-style: italic; display: block; }
+.hero-sub {
+  font-size: clamp(14px, 2vw, 18px);
+  color: var(--muted); max-width: 480px;
+  line-height: 1.7; margin-bottom: 40px;
+  position: relative;
+  opacity: 0; animation: fadeUp 0.8s ease 0.4s forwards;
+}
+.hero-btns {
+  display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+  position: relative;
+  opacity: 0; animation: fadeUp 0.8s ease 0.5s forwards;
+}
+.btn-gold {
+  background: var(--gold); color: var(--black);
+  padding: 14px 32px; font-size: 13px; font-weight: 800;
+  letter-spacing: 1px; text-transform: uppercase;
+  text-decoration: none; border-radius: 2px;
+  transition: all 0.2s;
+}
+.btn-gold:hover { background: var(--gold2); transform: translateY(-2px); }
+.btn-ghost {
+  border: 1px solid var(--border); color: var(--cream);
+  padding: 14px 32px; font-size: 13px; font-weight: 600;
+  text-decoration: none; border-radius: 2px;
+  transition: all 0.2s;
+}
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+.hero-stats {
+  display: flex; gap: 48px; justify-content: center;
+  margin-top: 72px; flex-wrap: wrap;
+  position: relative;
+  opacity: 0; animation: fadeUp 0.8s ease 0.7s forwards;
+}
+.stat { text-align: center; }
+.stat-n {
+  font-family: 'DM Serif Display', serif;
+  font-size: 40px; color: var(--gold); line-height: 1;
+}
+.stat-l { font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+.stat-div { width: 1px; background: var(--border); align-self: stretch; }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── TICKER ── */
+.ticker {
+  background: var(--card);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden; padding: 12px 0;
+}
+.ticker-track { display: flex; animation: ticker 25s linear infinite; white-space: nowrap; }
+.ticker-item {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 0 32px; font-size: 11px; font-weight: 600;
+  letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted);
+}
+.ticker-item strong { color: var(--gold); }
+.ticker-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); opacity: 0.5; }
+@keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ── SECTIONS BASE ── */
+section { padding: 100px 24px; }
+.inner { max-width: 1100px; margin: 0 auto; }
+.eyebrow {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 14px;
+  display: flex; align-items: center; gap: 10px;
+}
+.eyebrow::after { content:''; width:32px; height:1px; background:var(--gold); opacity:0.4; }
+h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 1.1; color: var(--cream); margin-bottom: 16px;
+}
+h2 em { color: var(--gold); font-style: italic; }
+.body { font-size: 14px; line-height: 1.9; color: var(--muted); margin-bottom: 14px; }
+.body strong { color: var(--cream); font-weight: 600; }
+
+/* ── ABOUT ── */
+#about { background: var(--dark); border-top: 1px solid var(--border); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+.pillars { display: flex; flex-direction: column; gap: 3px; }
+.pillar {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 24px 28px;
+  display: grid; grid-template-columns: 36px 1fr;
+  gap: 16px; align-items: start;
+  transition: border-color 0.3s, transform 0.3s;
+  border-left: 3px solid transparent;
+}
+.pillar:hover { border-left-color: var(--gold); transform: translateX(4px); }
+.pillar-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 24px; color: var(--gold); opacity: 0.4; line-height: 1;
+}
+.pillar-title { font-size: 14px; font-weight: 700; color: var(--cream); margin-bottom: 6px; }
+.pillar-body { font-size: 12px; line-height: 1.7; color: var(--muted); }
+
+/* ── PATTERNS ── */
+#patterns { background: var(--black); }
+.patterns-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; margin-top: 48px; }
+.pattern {
+  background: var(--card);
+  padding: 36px 28px;
+  border-top: 2px solid var(--border);
+  transition: border-color 0.3s, background 0.3s;
+  position: relative; overflow: hidden;
+}
+.pattern:hover { background: var(--card2); border-color: var(--gold); }
+.pattern-badge {
+  display: inline-block;
+  font-size: 9px; font-weight: 800;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 2px; margin-bottom: 18px;
+}
+.p1 { background: rgba(224,92,92,0.12); color: var(--red); }
+.p2 { background: rgba(76,175,125,0.12); color: var(--green); }
+.p3 { background: rgba(201,168,76,0.12); color: var(--gold); }
+.pattern-title { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--cream); margin-bottom: 10px; }
+.pattern-body { font-size: 12px; line-height: 1.8; color: var(--muted); }
+.pattern-bg {
+  position: absolute; bottom: -10px; right: -10px;
+  font-family: 'DM Serif Display', serif;
+  font-size: 80px; font-weight: 700;
+  opacity: 0.04; line-height: 1; pointer-events: none;
+}
+
+/* ── SESSION WINDOW ── */
+#window { background: var(--dark); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.window-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+.sessions { display: flex; flex-direction: column; gap: 3px; }
+.session {
+  display: grid; grid-template-columns: 110px 1fr;
+  overflow: hidden; background: var(--card);
+}
+.s-time {
+  padding: 14px 12px;
+  font-size: 11px; font-weight: 700; color: var(--muted);
+  background: var(--card2); border-right: 2px solid var(--border);
+  display: flex; align-items: center;
+}
+.s-info { padding: 14px 18px; }
+.s-name { font-size: 13px; font-weight: 700; color: var(--cream); margin-bottom: 3px; }
+.s-desc { font-size: 11px; color: var(--muted); }
+.session.prime { background: #0C0A00; }
+.session.prime .s-time { background: #141000; color: var(--gold); border-color: rgba(201,168,76,0.3); }
+.session.prime .s-name { color: var(--gold); }
+.session.prime .s-desc { color: #888; }
+
+/* ── PRICING ── */
+#pricing { background: var(--black); }
+.pricing-grid { display: grid; grid-template-columns: 1fr 1.1fr 1fr; gap: 16px; margin-top: 48px; align-items: start; }
+.price-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 36px 28px; border-radius: 2px;
+  position: relative; transition: border-color 0.3s;
+}
+.price-card:hover { border-color: #444; }
+.price-card.featured { background: #0C0A00; border-color: var(--gold); }
+.price-card.featured::before {
+  content: 'Most Popular';
+  position: absolute; top: -1px; left: 24px;
+  background: var(--gold); color: var(--black);
+  font-size: 9px; font-weight: 800;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: 4px 12px;
+}
+.price-tier { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+.price-card.featured .price-tier { color: var(--gold); }
+.price-amount { font-family: 'DM Serif Display', serif; font-size: 48px; color: var(--cream); line-height: 1; }
+.price-amount sup { font-size: 18px; color: var(--gold); vertical-align: super; }
+.price-period { font-size: 12px; color: var(--muted); margin-top: 4px; margin-bottom: 24px; }
+.price-divider { height: 1px; background: var(--border); margin-bottom: 24px; }
+.price-features { list-style: none; margin-bottom: 28px; }
+.price-features li {
+  font-size: 12px; color: var(--muted);
+  padding: 8px 0; border-bottom: 1px solid var(--border);
+  display: flex; gap: 10px; align-items: flex-start; line-height: 1.5;
+}
+.price-features li::before { content:'✦'; color: var(--gold); font-size: 8px; margin-top: 3px; flex-shrink: 0; }
+.price-features li.dim::before { color: var(--border); }
+.price-features li.dim { color: #333; }
+.price-btn {
+  display: block; width: 100%; padding: 13px;
+  text-align: center; font-size: 12px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase;
+  text-decoration: none; border-radius: 2px; transition: all 0.2s;
+}
+.price-btn.solid { background: var(--gold); color: var(--black); }
+.price-btn.solid:hover { background: var(--gold2); transform: translateY(-2px); }
+.price-btn.outline { border: 1px solid var(--border); color: var(--muted); }
+.price-btn.outline:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ── CONTACT ── */
+#contact { background: var(--dark); border-top: 1px solid var(--border); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+.contact-links { display: flex; flex-direction: column; gap: 12px; margin-top: 32px; }
+.contact-btn {
+  display: flex; align-items: center; gap: 16px;
+  padding: 20px 24px; border-radius: 2px;
+  text-decoration: none; border: 1px solid var(--border);
+  background: var(--card); transition: all 0.2s;
+}
+.contact-btn:hover { transform: translateY(-2px); border-color: var(--gold); }
+.contact-btn.wa { border-color: rgba(37,211,102,0.3); background: rgba(37,211,102,0.04); }
+.contact-btn.wa:hover { border-color: #25D366; }
+.c-icon { font-size: 24px; flex-shrink: 0; }
+.c-title { font-size: 14px; font-weight: 700; color: var(--cream); }
+.c-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+/* FAQ */
+.faq-list { display: flex; flex-direction: column; }
+.faq-item { border-bottom: 1px solid var(--border); }
+.faq-q {
+  width: 100%; background: none; border: none;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px 0; cursor: pointer;
+  font-size: 13px; font-weight: 600; color: var(--cream);
+  font-family: 'DM Sans', sans-serif; text-align: left;
+  transition: color 0.2s; gap: 12px;
+}
+.faq-q:hover { color: var(--gold); }
+.faq-icon {
+  width: 22px; height: 22px; border: 1px solid var(--border);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 16px; color: var(--gold); flex-shrink: 0;
+  transition: transform 0.3s, background 0.3s;
+}
+.faq-item.open .faq-icon { transform: rotate(45deg); background: var(--gold); color: var(--black); border-color: var(--gold); }
+.faq-a {
+  font-size: 13px; line-height: 1.8; color: var(--muted);
+  max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s;
+}
+.faq-item.open .faq-a { max-height: 200px; padding-bottom: 18px; }
+
+/* ── CTA BAND ── */
+#cta {
+  padding: 100px 24px; text-align: center;
+  background: var(--black);
+  position: relative; overflow: hidden;
+}
+#cta::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 70% at 50% 50%, rgba(201,168,76,0.07) 0%, transparent 70%);
+}
+.cta-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(36px, 6vw, 68px);
+  line-height: 1.1; color: var(--cream);
+  margin-bottom: 14px; position: relative;
+}
+.cta-title em { color: var(--gold); font-style: italic; }
+.cta-sub { font-size: 15px; color: var(--muted); max-width: 440px; margin: 0 auto 40px; line-height: 1.7; position: relative; }
+.cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; position: relative; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--dark); border-top: 1px solid var(--border);
+  padding: 40px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 16px;
+}
+.footer-logo { font-family: 'DM Serif Display', serif; font-size: 18px; color: var(--gold); text-decoration: none; }
+.footer-copy { font-size: 11px; color: var(--muted); }
+.footer-links { display: flex; gap: 20px; }
+.footer-links a { font-size: 11px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--gold); }
+
+/* ── REVEAL ANIMATION ── */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal.d1 { transition-delay: 0.1s; }
+.reveal.d2 { transition-delay: 0.2s; }
+.reveal.d3 { transition-delay: 0.3s; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  nav { padding: 14px 20px; }
+  nav.scrolled { padding: 12px 20px; }
+  .nav-links { display: none; }
+  section { padding: 72px 20px; }
+  .about-grid, .window-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+  .patterns-grid { grid-template-columns: 1fr; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .hero-stats { gap: 24px; }
+  .stat-div { display: none; }
+  footer { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">LVC Edge</a>
+  <div class="nav-links">
+    <a href="#about">System</a>
+    <a href="#patterns">Patterns</a>
+    <a href="#window">Sessions</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="#contact" class="nav-cta">Get Access</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-tag">XAUUSD · Auction Trading System</div>
+  <h1>Trade Gold.<br><em>Trade Right.</em></h1>
+  <p class="hero-sub">LVC Edge is a structured Gold trading system built on Market Auction Theory. One instrument. One window. Three patterns.</p>
+  <div class="hero-btns">
+    <a href="#contact" class="btn-gold">Get the Guide</a>
+    <a href="#about" class="btn-ghost">How it works</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-n">3</div>
+      <div class="stat-l">Trade Patterns</div>
+    </div>
+    <div class="stat-div"></div>
+    <div class="stat">
+      <div class="stat-n">1</div>
+      <div class="stat-l">Instrument</div>
+    </div>
+    <div class="stat-div"></div>
+    <div class="stat">
+      <div class="stat-n">105</div>
+      <div class="stat-l">Min Window</div>
+    </div>
+    <div class="stat-div"></div>
+    <div class="stat">
+      <div class="stat-n">2-4×</div>
+      <div class="stat-l">Target RR</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item"><span class="ticker-dot"></span><strong>XAUUSD</strong> Volume Profile</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> POC · VAH · VAL</span>
+    <span class="ticker-item"><span class="ticker-dot"></span><strong>14:45 – 16:30 EAT</strong> Prime Window</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> Rejection Sweep · Acceptance Breakout · Retest</span>
+    <span class="ticker-item"><span class="ticker-dot"></span><strong>Auction Theory</strong> Based</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> 5-Gate Entry Protocol</span>
+    <span class="ticker-item"><span class="ticker-dot"></span><strong>Defined Risk</strong> Every Trade</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> Kenya 🇰🇪 Built</span>
+    <span class="ticker-item"><span class="ticker-dot"></span><strong>XAUUSD</strong> Volume Profile</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> POC · VAH · VAL</span>
+    <span class="ticker-item"><span class="ticker-dot"></span><strong>14:45 – 16:30 EAT</strong> Prime Window</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> Rejection Sweep · Acceptance Breakout · Retest</span>
+    <span class="ticker-item"><span class="ticker-dot"></span><strong>Auction Theory</strong> Based</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> 5-Gate Entry Protocol</span>
+    <span class="ticker-item"><span class="ticker-dot"></span><strong>Defined Risk</strong> Every Trade</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> Kenya 🇰🇪 Built</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="inner">
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="eyebrow">The System</div>
+        <h2>Not a strategy.<br><em>A system.</em></h2>
+        <p class="body">Most traders fail because they make decisions based on feelings, not structure. <strong>LVC Edge is built on Market Auction Theory</strong> — the idea that price constantly searches for fair value, and that every move away from value is a test.</p>
+        <p class="body">You trade <strong>one instrument</strong>, in <strong>one window</strong>, using <strong>three defined patterns</strong>. Everything else is noise.</p>
+      </div>
+      <div class="pillars reveal d1">
+        <div class="pillar">
+          <div class="pillar-num">01</div>
+          <div>
+            <div class="pillar-title">Market Auction Theory</div>
+            <p class="pillar-body">Price searches for fair value. When it leaves the POC, VAH, or VAL — it is being tested. You read the result. You do not predict it.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">02</div>
+          <div>
+            <div class="pillar-title">Volume Profile Levels</div>
+            <p class="pillar-body">POC, VAH, and VAL are where real institutional decisions were made. These are your zones — not lines you drew, levels the market created.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">03</div>
+          <div>
+            <div class="pillar-title">The 105-Min Window</div>
+            <p class="pillar-body">14:45–16:30 EAT. London meets New York. Institutional volume peaks. This is the only window you trade. Outside it, you observe — never enter.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PATTERNS -->
+<section id="patterns">
+  <div class="inner">
+    <div class="reveal">
+      <div class="eyebrow">Trade Patterns</div>
+      <h2>Three setups.<br><em>No ambiguity.</em></h2>
+    </div>
+    <div class="patterns-grid">
+      <div class="pattern reveal d1">
+        <div class="pattern-badge p1">Pattern 1</div>
+        <div class="pattern-title">Rejection Sweep</div>
+        <p class="pattern-body">Price spikes beyond VAH, VAL, or a session extreme. It fails and snaps back inside. The auction said no. You trade the reversal back toward POC. Stop beyond the wick. T1 at POC.</p>
+        <div class="pattern-bg">P1</div>
+      </div>
+      <div class="pattern reveal d2">
+        <div class="pattern-badge p2">Pattern 2</div>
+        <div class="pattern-title">Acceptance Breakout</div>
+        <p class="pattern-body">Two 5-min candles close beyond VAH or VAL. The market accepts the new price. Wait for the retest. 1-min BOS confirms. Trade the continuation. T1 at previous session high/low.</p>
+        <div class="pattern-bg">P2</div>
+      </div>
+      <div class="pattern reveal d3">
+        <div class="pattern-badge p3">Pattern 3</div>
+        <div class="pattern-title">Retest Continuation</div>
+        <p class="pattern-body">After a P1 or P2 move, price retraces to the key level. If it holds again, the move continues. Tightest stop, best risk-reward. Can achieve 4:1 to 5:1 RR.</p>
+        <div class="pattern-bg">P3</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SESSION WINDOW -->
+<section id="window">
+  <div class="inner">
+    <div class="window-grid">
+      <div class="reveal">
+        <div class="eyebrow">Session Structure</div>
+        <h2>One window.<br><em>Every day.</em></h2>
+        <p class="body">The Asian session builds balance. London sweeps liquidity. New York delivers the move. Be ready at 14:45 — levels drawn, alerts set, nothing left to decide.</p>
+      </div>
+      <div class="sessions reveal d1">
+        <div class="session">
+          <div class="s-time">03:00–11:00</div>
+          <div class="s-info">
+            <div class="s-name">Asian Session</div>
+            <div class="s-desc">Build range. Mark highs and lows. Do not trade.</div>
+          </div>
+        </div>
+        <div class="session">
+          <div class="s-time">11:00–14:44</div>
+          <div class="s-info">
+            <div class="s-name">London Open</div>
+            <div class="s-desc">Liquidity sweep. Observe direction. Do not trade.</div>
+          </div>
+        </div>
+        <div class="session prime">
+          <div class="s-time">14:45–16:30</div>
+          <div class="s-info">
+            <div class="s-name">⚡ LVC Prime Window</div>
+            <div class="s-desc">London–NY overlap. Max volume. All setups live.</div>
+          </div>
+        </div>
+        <div class="session">
+          <div class="s-time">16:30–20:00</div>
+          <div class="s-info">
+            <div class="s-name">New York Mid</div>
+            <div class="s-desc">Manage open trades only. No new entries.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="inner">
+    <div class="reveal">
+      <div class="eyebrow">Pricing</div>
+      <h2>Start free.<br><em>Scale when ready.</em></h2>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card reveal">
+        <div class="price-tier">Free</div>
+        <div class="price-amount"><sup>KSh</sup>0</div>
+        <div class="price-period">Forever free</div>
+        <div class="price-divider"></div>
+        <ul class="price-features">
+          <li>Core system overview</li>
+          <li>Session structure guide</li>
+          <li>Pre-session checklist</li>
+          <li>Intro to auction theory</li>
+          <li class="dim">Full pattern breakdowns</li>
+          <li class="dim">5-gate entry protocol</li>
+          <li class="dim">Coaching access</li>
+        </ul>
+        <a href="https://wa.me/254746527059?text=Hi%2C%20I%20want%20the%20free%20LVC%20Edge%20guide" target="_blank" class="price-btn outline">Get Free on WhatsApp</a>
+      </div>
+      <div class="price-card featured reveal d1">
+        <div class="price-tier">Pro Guide</div>
+        <div class="price-amount"><sup>KSh</sup>6,500</div>
+        <div class="price-period">One-time payment</div>
+        <div class="price-divider"></div>
+        <ul class="price-features">
+          <li>Complete 11-section guide (PDF)</li>
+          <li>All 3 patterns in full detail</li>
+          <li>5-gate entry protocol</li>
+          <li>Risk management module</li>
+          <li>Discipline correction module</li>
+          <li>Trade log template</li>
+          <li>Pre-session checklist</li>
+        </ul>
+        <a href="https://wa.me/254746527059?text=Hi%2C%20I%20want%20the%20LVC%20Edge%20Pro%20Guide%20%28KSh%206%2C500%29" target="_blank" class="price-btn solid">Get via WhatsApp</a>
+      </div>
+      <div class="price-card reveal d2">
+        <div class="price-tier">Mentorship</div>
+        <div class="price-amount"><sup>KSh</sup>19,500</div>
+        <div class="price-period">Per month</div>
+        <div class="price-divider"></div>
+        <ul class="price-features">
+          <li>Everything in Pro Guide</li>
+          <li>2× live sessions per month</li>
+          <li>Personal trade review</li>
+          <li>Direct WhatsApp access</li>
+          <li>Weekly market prep notes</li>
+          <li>Discipline accountability</li>
+          <li>Cancel anytime</li>
+        </ul>
+        <a href="https://wa.me/254746527059?text=Hi%2C%20I%20want%20to%20apply%20for%20LVC%20Edge%20Mentorship" target="_blank" class="price-btn outline">Apply via WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="inner">
+    <div class="contact-grid">
+      <div>
+        <div class="eyebrow reveal">Get in Touch</div>
+        <h2 class="reveal">Ready?<br><em>Reach out.</em></h2>
+        <p class="body reveal">Send a message on WhatsApp or email to get your guide, ask questions, or apply for mentorship. We respond fast.</p>
+        <div class="contact-links reveal">
+          <a href="https://wa.me/254746527059?text=Hi%2C%20I%27m%20interested%20in%20LVC%20Edge" target="_blank" class="contact-btn wa">
+            <div class="c-icon">💬</div>
+            <div>
+              <div class="c-title">WhatsApp</div>
+              <div class="c-sub">+254 746 527 059 · Fastest response</div>
+            </div>
+          </a>
+          <a href="mailto:blumbaga@gmail.com" class="contact-btn">
+            <div class="c-icon">✉️</div>
+            <div>
+              <div class="c-title">Email</div>
+              <div class="c-sub">blumbaga@gmail.com</div>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="reveal d1">
+        <div style="border-top:3px solid var(--gold);background:var(--card);border-radius:2px;padding:32px">
+          <div class="eyebrow" style="margin-bottom:20px">Quick Answers</div>
+          <div class="faq-list">
+            <div class="faq-item">
+              <button class="faq-q" onclick="toggleFaq(this)">
+                Do I need trading experience?
+                <div class="faq-icon">+</div>
+              </button>
+              <div class="faq-a">Some basics help but not required. If you know what a candlestick is, you can follow this system. The guide starts from first principles.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" onclick="toggleFaq(this)">
+                What platform do I need?
+                <div class="faq-icon">+</div>
+              </button>
+              <div class="faq-a">TradingView free tier for charts and Volume Profile. Any broker offering XAUUSD — MT4 or MT5 works perfectly.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" onclick="toggleFaq(this)">
+                How do I get the guide after paying?
+                <div class="faq-icon">+</div>
+              </button>
+              <div class="faq-a">We send the PDF directly via WhatsApp within minutes of your payment confirmation.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" onclick="toggleFaq(this)">
+                Why only Gold?
+                <div class="faq-icon">+</div>
+              </button>
+              <div class="faq-a">Gold responds exceptionally well to auction dynamics. It is liquid, moves cleanly around key levels, and the London–NY overlap produces reliable setups every day.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-title reveal">Stop trading on<br><em>instinct.</em></div>
+  <p class="cta-sub reveal">The system is clear. The window is defined. The rules are set. The only variable left is whether you follow them.</p>
+  <div class="cta-btns reveal">
+    <a href="https://wa.me/254746527059?text=Hi%2C%20I%20want%20the%20LVC%20Edge%20Pro%20Guide" target="_blank" class="btn-gold">Get the Guide — KSh 6,500</a>
+    <a href="https://wa.me/254746527059?text=Hi%2C%20I%20want%20the%20free%20LVC%20Edge%20guide" target="_blank" class="btn-ghost">Start Free</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="footer-logo">LVC Edge</a>
+  <div class="footer-copy">© 2025 LVC Edge · XAUUSD Trading · Kenya 🇰🇪</div>
+  <div class="footer-links">
+    <a href="#about">System</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // FAQ
+  function toggleFaq(btn) {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+</script>
+</body>
+</html>
